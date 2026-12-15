@@ -14,6 +14,16 @@ pip install pandas numpy matplotlib PyQt5 scikit-learn scipy
 
 To open `.ddpcr` files you also need 7-Zip:
 
+On Windows, install [7-Zip](https://www.7-zip.org/) or run:
+
+```powershell
+winget install --id 7zip.7zip --exact
+```
+
+The parser checks `PATH` first, then standard Windows Program Files
+installation locations. For a custom installation, add the directory containing
+`7z.exe` to `PATH`. Restart the app after installation or PATH changes.
+
 ```bash
 # Ubuntu / Debian
 sudo apt install p7zip-full

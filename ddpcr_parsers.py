@@ -40,6 +40,7 @@ ddpcr parser
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import struct
@@ -841,11 +842,23 @@ class BioRadDdpcrParser:
                     _shutil.which('7z')  or
                     _shutil.which('7zz'))
 
+        if not sevenzip and os.name == 'nt':
+            for variable in ('ProgramW6432', 'ProgramFiles', 'ProgramFiles(x86)'):
+                root = os.environ.get(variable)
+                if root:
+                    candidate = Path(root) / '7-Zip' / '7z.exe'
+                    if candidate.is_file():
+                        sevenzip = str(candidate)
+                        break
+
         if not sevenzip:
             raise RuntimeError(
-                "7za not found. Install it with:\n"
-                "    sudo apt install p7zip-full\n"
-                "or on macOS: brew install p7zip"
+                "7-Zip not found. Install it with:\n"
+                "    Windows: winget install --id 7zip.7zip --exact\n"
+                "    Ubuntu / Debian: sudo apt install p7zip-full\n"
+                "    macOS: brew install p7zip\n"
+                "For a custom installation, add its directory to PATH "
+                "and restart the app."
             )
 
         cmd = [
